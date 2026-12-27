@@ -1,5 +1,5 @@
 <x-stat-card label="Saldo" icon="balance">
-    <p class="figure"><x-rupiah :amount="$balance" /></p>
+    <p class="big-number"><x-rupiah :amount="$balance" /></p>
     <dl class="cash-flow">
         @if ($previousBalance !== 0)
             <div><dt>Saldo bulan lalu</dt><dd><x-rupiah :amount="$previousBalance" /></dd></div>

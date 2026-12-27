@@ -3,10 +3,10 @@
     $left = $summary->dailyLeft();
 @endphp
 
-<section @class(['card', 'focus-card', 'focus-card--over' => $left < 0])>
+<section @class(['card', 'card-body', 'focus-card', 'focus-card--over' => $left < 0])>
     <div>
         <h2 class="figure-label">{{ $left < 0 ? 'Batas hari ini terlampaui' : 'Masih aman dibelanjakan hari ini' }}</h2>
-        <p class="figure"><x-rupiah :amount="abs($left)" /></p>
+        <p class="big-number"><x-rupiah :amount="abs($left)" /></p>
         <progress value="{{ min($summary->spentToday(), $limit) }}" max="{{ max($limit, 1) }}" aria-label="Batas harian terpakai"></progress>
         <p class="figure-note">Terpakai <x-rupiah :amount="$summary->spentToday()" /> dari batas <x-rupiah :amount="$limit" /></p>
         @if ($limit === 0)

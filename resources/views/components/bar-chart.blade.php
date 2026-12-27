@@ -36,7 +36,7 @@
     <p class="chart-readout" data-chart-readout aria-hidden="true">Arahkan atau sentuh batang untuk melihat angkanya.</p>
     <details class="chart-table">
         <summary>Lihat sebagai tabel</summary>
-        <table>
+        <table class="table">
             <thead><tr><th scope="col">{{ $heading }}</th>@foreach ($series as $name)<th scope="col" class="amount">{{ $name }}</th>@endforeach</tr></thead>
             <tbody>
                 @foreach ($points as $point)

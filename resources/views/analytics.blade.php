@@ -17,17 +17,17 @@
             <h1>Analisis {{ $month->translatedFormat('F Y') }}</h1>
             <p>Lihat ke mana saja uangmu keluar.</p>
         </div>
-        <nav class="month-nav" aria-label="Pilih bulan">
-            <a class="button" href="{{ $monthUrl($month->subMonth()) }}">Bulan sebelumnya</a>
+        <nav class="d-flex flex-wrap gap-2" aria-label="Pilih bulan">
+            <a class="btn btn-outline-secondary" href="{{ $monthUrl($month->subMonth()) }}">Bulan sebelumnya</a>
             @unless ($month->isCurrentMonth())
-                <a class="button" href="{{ $monthUrl($month->addMonth()) }}">Bulan berikutnya</a>
+                <a class="btn btn-outline-secondary" href="{{ $monthUrl($month->addMonth()) }}">Bulan berikutnya</a>
             @endunless
         </nav>
     </header>
 
-    <div class="card-grid card-grid--three">
+    <div class="row row-cols-1 row-cols-lg-3 g-4">
         <x-stat-card label="Pengeluaran" icon="expense">
-            <p class="figure"><x-rupiah :amount="$expense" /></p>
+            <p class="big-number"><x-rupiah :amount="$expense" /></p>
             <p class="figure-note">
                 @if ($comparison->previous === 0)
                     Tidak ada pengeluaran di {{ $comparison->period }} untuk dibandingkan.
@@ -39,21 +39,21 @@
             </p>
         </x-stat-card>
         <x-stat-card label="Kategori terbesar" icon="tag">
-            <p class="figure">{{ $categories->first()->name ?? 'Belum ada' }}</p>
+            <p class="big-number">{{ $categories->first()->name ?? 'Belum ada' }}</p>
             @if ($categories->isNotEmpty()) <p class="figure-note"><x-rupiah :amount="$categories->first()->total" /> di {{ $month->translatedFormat('F Y') }}</p> @endif
         </x-stat-card>
         <x-stat-card label="Hari paling boros" icon="calendar">
-            <p class="figure">{{ $busiestDay?->date->translatedFormat('l, j M') ?? 'Belum ada' }}</p>
+            <p class="big-number">{{ $busiestDay?->date->translatedFormat('l, j M') ?? 'Belum ada' }}</p>
             @if ($busiestDay) <p class="figure-note"><x-rupiah :amount="$busiestDay->total" />, di luar tagihan</p> @endif
         </x-stat-card>
     </div>
 
-    <section class="card">
+    <section class="card card-body">
         <header class="card-heading">
             <div><h2>Pengeluaran</h2><p>{{ $period === 'month' ? '6 bulan terakhir' : $month->translatedFormat('F Y') }}</p></div>
-            <nav class="tabs" aria-label="Kelompokkan grafik" data-keep-scroll>
+            <nav class="nav nav-pills tabs" aria-label="Kelompokkan grafik" data-keep-scroll>
                 @foreach ($periods as $value => $label)
-                    <a href="{{ route('analytics', ['month' => $month->format('Y-m'), 'period' => $value]) }}" @if ($period === $value) aria-current="true" @endif>{{ $label }}</a>
+                    <a @class(['nav-link', 'active' => $period === $value]) href="{{ route('analytics', ['month' => $month->format('Y-m'), 'period' => $value]) }}" @if ($period === $value) aria-current="true" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
         </header>
@@ -64,8 +64,8 @@
         @endif
     </section>
 
-    <div class="card-grid">
-        <section class="card">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col"><section class="card card-body h-100">
             <header class="card-heading"><div><h2>Pengeluaran per kategori</h2><p>{{ $month->translatedFormat('F Y') }}</p></div></header>
             @if ($categories->isEmpty())
                 <p class="empty-note">Belum ada pengeluaran di bulan ini.</p>
@@ -85,14 +85,14 @@
                     @endforeach
                 </ul>
             @endif
-        </section>
-        <section class="card">
+        </section></div>
+        <div class="col"><section class="card card-body h-100">
             <header class="card-heading"><div><h2>Pemasukan dan pengeluaran</h2><p>6 bulan terakhir</p></div></header>
             @if ($months->sum('expense') + $months->sum('income') === 0)
                 <p class="empty-note">Belum ada transaksi di periode ini.</p>
             @else
                 <x-bar-chart :points="$months" :series="['expense' => 'Pengeluaran', 'income' => 'Pemasukan']" heading="Bulan" />
             @endif
-        </section>
+        </section></div>
     </div>
 @endsection

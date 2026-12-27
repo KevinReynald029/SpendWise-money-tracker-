@@ -1,1 +1,1 @@
-<button class="icon-button theme-toggle" type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap" data-theme-toggle><x-icon name="moon" /><x-icon name="sun" /></button>
+<button class="btn icon-button theme-toggle" type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap" data-theme-toggle><x-icon name="moon" /><x-icon name="sun" /></button>

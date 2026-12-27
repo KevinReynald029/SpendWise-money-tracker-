@@ -6,19 +6,19 @@
     $next = collect($steps)->search(fn ($step) => ! $step['done']);
 @endphp
 
-<section class="card">
+<section class="card card-body">
     <h2>Mulai dari sini</h2>
     <p class="figure-note">Dua langkah supaya SpendWise bisa menghitung batas belanjamu.</p>
     <ol class="steps">
         @foreach ($steps as $index => $step)
             <li @class(['step', 'step--done' => $step['done'], 'step--next' => $index === $next])>
-                <span class="step-number">@if ($step['done'])<x-icon name="check" /><span class="sr-only">Selesai</span>@else{{ $index + 1 }}@endif</span>
+                <span class="step-number">@if ($step['done'])<x-icon name="check" /><span class="visually-hidden">Selesai</span>@else{{ $index + 1 }}@endif</span>
                 <div>
                     <h3>{{ $step['title'] }}</h3>
                     <p>{{ $step['text'] }}</p>
                 </div>
                 @unless ($step['done'])
-                    <a @class(['button', 'primary-button' => $index === $next]) href="{{ $step['url'] }}">{{ $step['action'] }}</a>
+                    <a @class(['btn', $index === $next ? 'btn-primary' : 'btn-outline-secondary']) href="{{ $step['url'] }}">{{ $step['action'] }}</a>
                 @endunless
             </li>
         @endforeach

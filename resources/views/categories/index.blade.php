@@ -12,10 +12,10 @@
             <h1>Kategori</h1>
             <p>{{ $isAdmin ? 'Kategori bawaan, dipakai bersama oleh semua user.' : 'Kelompokkan transaksi sesuai kebutuhanmu.' }}</p>
         </div>
-        <a class="button primary-button" href="{{ route("{$routePrefix}.create") }}"><x-icon name="plus" /> Tambah kategori</a>
+        <a class="btn btn-primary" href="{{ route("{$routePrefix}.create") }}"><x-icon name="plus" /> Tambah kategori</a>
     </header>
 
-    <section class="card" aria-labelledby="categories-title">
+    <section class="card card-body" aria-labelledby="categories-title">
         <header class="card-heading">
             <div>
                 <h2 id="categories-title">{{ $isAdmin ? 'Kategori bawaan' : 'Kategori pribadi' }}</h2>
@@ -26,8 +26,8 @@
         @if ($categories->isEmpty())
             <p class="empty-note">Belum ada. {{ $isAdmin ? '' : 'Tambahkan kategori yang belum tersedia di bawah, misalnya Skincare atau Laundry.' }}</p>
         @else
-            <div class="table-scroll">
-                <table class="data-table category-table stack-table">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 data-table category-table stack-table">
                     <thead><tr><th scope="col">Nama</th><th scope="col">Jenis</th><th scope="col">Dipakai</th><th scope="col" class="actions">Aksi</th></tr></thead>
                     <tbody>
                         @foreach ($categories as $category)
@@ -69,7 +69,7 @@
     </section>
 
     @unless ($isAdmin)
-        <section class="card">
+        <section class="card card-body">
             <header class="card-heading">
                 <div>
                     <h2>Kategori bawaan</h2>
@@ -79,9 +79,9 @@
             @foreach (['expense' => ['Pengeluaran', 'untuk uang yang keluar'], 'income' => ['Pemasukan', 'untuk uang yang masuk']] as $type => [$label, $note])
                 <div class="default-group">
                     <h3>{{ $label }} <small>{{ $note }}</small></h3>
-                    <ul>
+                    <ul class="row row-cols-2 row-cols-xl-4 g-3">
                         @foreach ($defaults[$type] ?? [] as $category)
-                            <li>
+                            <li class="col">
                                 <x-category-icon :name="$category->name" :type="$category->type" />
                                 <span>{{ str_replace('/', "/\u{200B}", $category->name) }} @if ($category->is_fixed) <small>Pengeluaran tetap</small> @endif</span>
                             </li>

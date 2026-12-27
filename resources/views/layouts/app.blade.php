@@ -11,12 +11,11 @@
     <a class="skip-link" href="#main-content">Langsung ke isi</a>
     @include('partials.toasts')
     @include('partials.sidebar')
-    <button class="sidebar-backdrop" type="button" aria-label="Tutup menu" data-sidebar-close hidden></button>
 
     <div class="workspace">
         <header class="topbar">
             <div class="topbar-left">
-                <button class="icon-button menu-open" type="button" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false" data-sidebar-open><x-icon name="menu" /></button>
+                <button class="btn icon-button d-md-none" type="button" aria-label="Buka menu" aria-controls="sidebar" data-bs-toggle="offcanvas" data-bs-target="#sidebar"><x-icon name="menu" /></button>
                 <time datetime="{{ now()->toDateString() }}">{{ now()->translatedFormat('l, j F Y') }}</time>
             </div>
             <div class="topbar-right">
@@ -27,16 +26,18 @@
                 </a>
             </div>
         </header>
-        <main class="content" id="main-content" tabindex="-1">
+        <main class="container-xl content" id="main-content" tabindex="-1">
             @yield('content')
         </main>
     </div>
 
     @unless ($user->isAdmin() || $isTransactionForm)
         <div class="mobile-action">
-            <a class="button primary-button" href="@yield('create-url', route('transactions.create'))"><x-icon name="plus" /> Catat transaksi</a>
+            <a class="btn btn-primary" href="@yield('create-url', route('transactions.create'))"><x-icon name="plus" /> Catat transaksi</a>
         </div>
     @endunless
+    @stack('modals')
+    <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
 </body>
 </html>

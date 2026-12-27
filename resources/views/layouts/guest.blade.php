@@ -6,7 +6,7 @@
 <body>
     <a class="skip-link" href="#main-content">Langsung ke isi</a>
     @include('partials.toasts')
-    <header class="guest-header">
+    <header class="container d-flex align-items-center justify-content-between gap-3 py-4">
         <a class="brand" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('images/logo.png') }}" alt="" width="40" height="40">SpendWise</a>
         <div class="guest-tools">
             <x-theme-toggle />
@@ -14,6 +14,7 @@
         </div>
     </header>
     @yield('content')
+    <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
 </body>
 </html>

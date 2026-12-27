@@ -13,25 +13,28 @@
         ];
 @endphp
 
-<aside class="sidebar" id="sidebar" aria-label="Menu SpendWise" data-sidebar>
+<aside class="offcanvas-md offcanvas-start sidebar" id="sidebar" tabindex="-1" aria-label="Menu SpendWise">
     <header class="sidebar-header">
         <a class="brand" href="{{ route($user->homeRoute()) }}"><img class="brand-mark" src="{{ asset('images/logo.png') }}" alt="" width="40" height="40">SpendWise</a>
-        <button class="icon-button menu-close" type="button" aria-label="Tutup menu" data-sidebar-close><x-icon name="close" /></button>
+        <button class="btn-close d-md-none" type="button" aria-label="Tutup menu" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
     </header>
     <nav class="main-nav" aria-label="Navigasi utama">
         @foreach ($menu as $group => $links)
             @if ($group)
                 <h2>{{ $group }}</h2>
             @endif
-            <ul>
+            <ul class="nav nav-pills flex-column gap-1">
                 @foreach ($links as [$route, $icon, $label])
-                    <li><a href="{{ route($route) }}" @if (request()->routeIs(str_replace(['.index', '.calendar'], '.*', $route))) aria-current="page" @endif><span class="menu-icon"><x-icon :name="$icon" /></span> {{ $label }}</a></li>
+                    @php
+                        $isActive = request()->routeIs(str_replace(['.index', '.calendar'], '.*', $route));
+                    @endphp
+                    <li class="nav-item"><a @class(['nav-link', 'active' => $isActive]) href="{{ route($route) }}" @if ($isActive) aria-current="page" @endif><span class="menu-icon"><x-icon :name="$icon" /></span> {{ $label }}</a></li>
                 @endforeach
             </ul>
         @endforeach
     </nav>
     <form class="sidebar-footer" action="{{ route('logout') }}" method="POST">
         @csrf
-        <button type="submit"><span class="menu-icon"><x-icon name="logout" /></span> Keluar</button>
+        <button class="nav-link" type="submit"><span class="menu-icon"><x-icon name="logout" /></span> Keluar</button>
     </form>
 </aside>

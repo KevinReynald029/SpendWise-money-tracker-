@@ -10,23 +10,23 @@
         </div>
     </header>
 
-    <div class="card-grid">
-        <x-stat-card label="User terdaftar" icon="user"><p class="figure">{{ number_format($userCount, 0, ',', '.') }}</p></x-stat-card>
-        <x-stat-card label="Transaksi tercatat" icon="transactions"><p class="figure">{{ number_format($transactionCount, 0, ',', '.') }}</p></x-stat-card>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <x-stat-card label="User terdaftar" icon="user"><p class="big-number">{{ number_format($userCount, 0, ',', '.') }}</p></x-stat-card>
+        <x-stat-card label="Transaksi tercatat" icon="transactions"><p class="big-number">{{ number_format($transactionCount, 0, ',', '.') }}</p></x-stat-card>
     </div>
 
-    <div class="card-grid">
-        <section class="card">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col"><section class="card card-body h-100">
             <header class="card-heading"><div><h2>User baru</h2><p>14 hari terakhir</p></div></header>
             <x-bar-chart :points="$newUsers" :series="['count' => 'User baru']" unit="user" heading="Tanggal" />
-        </section>
-        <section class="card">
+        </section></div>
+        <div class="col"><section class="card card-body h-100">
             <header class="card-heading"><div><h2>Transaksi baru</h2><p>14 hari terakhir, menurut waktu dicatat</p></div></header>
             <x-bar-chart :points="$newTransactions" :series="['count' => 'Transaksi baru']" unit="transaksi" heading="Tanggal" />
-        </section>
+        </section></div>
     </div>
 
-    <section class="card">
+    <section class="card card-body">
         <header class="card-heading"><div><h2>Kategori bawaan yang paling sering dipakai</h2><p>Kategori pribadi user tidak dihitung.</p></div></header>
         @if ($categories->isEmpty())
             <p class="empty-note">Belum ada transaksi.</p>

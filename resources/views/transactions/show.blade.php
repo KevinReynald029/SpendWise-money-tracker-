@@ -10,16 +10,16 @@
         </div>
     </header>
 
-    <section class="card form-card">
+    <section class="card card-body form-card">
         <h2 class="figure-label">{{ $transaction->type === 'expense' ? 'Pengeluaran' : 'Pemasukan' }}</h2>
-        <p class="figure"><x-rupiah :amount="$transaction->signedAmount()" signed /></p>
+        <p class="big-number"><x-rupiah :amount="$transaction->signedAmount()" signed /></p>
         <dl class="detail-list">
             <div><dt>Kategori</dt><dd>{{ $transaction->category_name }}</dd></div>
             <div><dt>Tanggal</dt><dd>{{ $transaction->transaction_date->translatedFormat('l, j F Y') }}</dd></div>
             <div><dt>Deskripsi</dt><dd>{{ $transaction->description ?? 'Tidak diisi' }}</dd></div>
         </dl>
         <div class="form-actions">
-            <a class="button primary-button" href="{{ route('transactions.edit', $transaction) }}">Ubah</a>
+            <a class="btn btn-primary" href="{{ route('transactions.edit', $transaction) }}">Ubah</a>
             <x-delete-button id="delete-transaction" :action="route('transactions.destroy', $transaction)" title="Hapus transaksi">
                 {{ $transaction->description ?? $transaction->category_name }} sebesar <x-rupiah :amount="$transaction->amount" /> akan dihapus dan tidak bisa dikembalikan.
             </x-delete-button>

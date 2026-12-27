@@ -8,62 +8,62 @@
             <h1>Transaksi</h1>
             <p>Semua uang yang masuk dan keluar. Klik nama transaksi untuk melihat detailnya.</p>
         </div>
-        <a class="button primary-button desktop-action" href="{{ route('transactions.create') }}"><x-icon name="plus" /> Catat transaksi</a>
+        <a class="btn btn-primary desktop-action" href="{{ route('transactions.create') }}"><x-icon name="plus" /> Catat transaksi</a>
     </header>
 
     @include('transactions.view-tabs')
 
-    <form class="card filter-form" action="{{ route('transactions.index') }}" method="GET" role="search">
+    <form class="card card-body filter-form" action="{{ route('transactions.index') }}" method="GET" role="search">
         @php($activeCount = count(array_filter(Arr::except($filters, 'sort'))))
         <details open data-filter>
             <summary>Filter transaksi{{ $activeCount ? " ({$activeCount} aktif)" : '' }}</summary>
-            <div class="filter-grid">
-                <div class="field">
-                    <label for="type">Jenis</label>
-                    <select id="type" name="type">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mt-1">
+                <div class="col">
+                    <label class="form-label" for="type">Jenis</label>
+                    <select class="form-select" id="type" name="type">
                         <option value="">Semua jenis</option>
                         <option value="expense" @selected(($filters['type'] ?? '') === 'expense')>Pengeluaran</option>
                         <option value="income" @selected(($filters['type'] ?? '') === 'income')>Pemasukan</option>
                     </select>
                 </div>
-                <div class="field">
-                    <label for="category_id">Kategori</label>
-                    <select id="category_id" name="category_id">
+                <div class="col">
+                    <label class="form-label" for="category_id">Kategori</label>
+                    <select class="form-select" id="category_id" name="category_id">
                         <option value="">Semua kategori</option>
                         <x-category-options :categories="$categories" :selected="$filters['category_id'] ?? null" />
                     </select>
                 </div>
-                <div class="field"><label for="from">Dari tanggal</label><input id="from" name="from" type="date" value="{{ $filters['from'] ?? '' }}"></div>
-                <div class="field"><label for="to">Sampai tanggal</label><input id="to" name="to" type="date" value="{{ $filters['to'] ?? '' }}"></div>
-                <div class="field">
-                    <label for="sort">Urutkan</label>
-                    <select id="sort" name="sort">
+                <div class="col"><label class="form-label" for="from">Dari tanggal</label><input class="form-control" id="from" name="from" type="date" value="{{ $filters['from'] ?? '' }}"></div>
+                <div class="col"><label class="form-label" for="to">Sampai tanggal</label><input class="form-control" id="to" name="to" type="date" value="{{ $filters['to'] ?? '' }}"></div>
+                <div class="col">
+                    <label class="form-label" for="sort">Urutkan</label>
+                    <select class="form-select" id="sort" name="sort">
                         @foreach (['newest' => 'Tanggal terbaru', 'oldest' => 'Tanggal terlama', 'highest' => 'Jumlah terbesar', 'lowest' => 'Jumlah terkecil'] as $value => $label)
                             <option value="{{ $value }}" @selected(($filters['sort'] ?? 'newest') === $value)>{{ $label }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="field filter-search"><label for="q">Cari transaksi</label><input id="q" name="q" type="search" value="{{ $filters['q'] ?? '' }}" maxlength="255" placeholder="Contoh: makan siang atau Transportasi"></div>
-                <button class="button primary-button" type="submit">Terapkan</button>
+                <div class="col col-xl-6"><label class="form-label" for="q">Cari transaksi</label><input class="form-control" id="q" name="q" type="search" value="{{ $filters['q'] ?? '' }}" maxlength="255" placeholder="Contoh: makan siang atau Transportasi"></div>
+                <div class="col align-self-end"><button class="btn btn-primary w-100" type="submit">Terapkan</button></div>
             </div>
         </details>
     </form>
 
     @if ($transactions->isEmpty() && $isFiltered)
-        <section class="card empty-state">
+        <section class="card card-body empty-state">
             <h2>Tidak ada transaksi yang cocok</h2>
             <p>Coba ganti kata pencarian atau filternya.</p>
-            <a class="button" href="{{ route('transactions.index') }}">Hapus filter</a>
+            <a class="btn btn-outline-secondary" href="{{ route('transactions.index') }}">Hapus filter</a>
         </section>
     @elseif ($transactions->isEmpty())
-        <section class="card empty-state">
+        <section class="card card-body empty-state">
             <x-icon-tile name="transactions" />
             <h2>Belum ada transaksi</h2>
             <p>Catat pemasukan atau pengeluaran pertamamu.</p>
-            <a class="button primary-button" href="{{ route('transactions.create') }}">Catat transaksi</a>
+            <a class="btn btn-primary" href="{{ route('transactions.create') }}">Catat transaksi</a>
         </section>
     @else
-        <section class="card" aria-labelledby="transactions-title">
+        <section class="card card-body" aria-labelledby="transactions-title">
             <header class="card-heading">
                 <div>
                     <h2 id="transactions-title">Daftar transaksi</h2>
@@ -71,8 +71,8 @@
                 </div>
                 @if ($isFiltered) <a href="{{ route('transactions.index') }}">Hapus filter</a> @endif
             </header>
-            <div class="table-scroll">
-                <table class="data-table transaction-table stack-table">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 data-table transaction-table stack-table">
                     <thead><tr><th scope="col">Transaksi</th><th scope="col">Kategori</th><th scope="col">Tanggal</th><th scope="col" class="amount">Jumlah</th><th scope="col" class="actions">Aksi</th></tr></thead>
                     <tbody>
                         @foreach ($transactions as $transaction)

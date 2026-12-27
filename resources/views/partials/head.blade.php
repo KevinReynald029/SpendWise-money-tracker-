@@ -3,6 +3,7 @@
     <title>@yield('title') — SpendWise</title>
     <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
     <script>
-        try { if (localStorage.getItem('theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; } } catch (error) {}
+        try { if (localStorage.getItem('theme') === 'dark') { document.documentElement.dataset.bsTheme = 'dark'; } } catch (error) {}
     </script>
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">

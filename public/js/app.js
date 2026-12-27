@@ -1,32 +1,15 @@
 document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('[data-toast]').forEach(function (toast) {
-        let timer;
-        function hide() {
-            toast.classList.add('toast--hide');
-            setTimeout(function () { toast.remove(); }, 250);
-        }
-        function start() {
-            clearTimeout(timer);
-            timer = setTimeout(hide, Number(toast.dataset.toast) * 1000);
-        }
-        function pause() { clearTimeout(timer); }
-        toast.addEventListener('pointerenter', pause);
-        toast.addEventListener('pointerleave', start);
-        toast.addEventListener('focusin', pause);
-        toast.addEventListener('focusout', start);
-        toast.querySelector('[data-toast-close]').addEventListener('click', hide);
-        start();
-    });
+    document.querySelectorAll('.toast').forEach(function (toast) { new bootstrap.Toast(toast).show(); });
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
         function updateLabel() {
-            const label = 'Ganti ke mode ' + (document.documentElement.dataset.theme === 'dark' ? 'terang' : 'gelap');
+            const label = 'Ganti ke mode ' + (document.documentElement.dataset.bsTheme === 'dark' ? 'terang' : 'gelap');
             button.setAttribute('aria-label', label);
             button.title = label;
         }
         button.addEventListener('click', function () {
-            const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.dataset.theme = theme;
+            const theme = document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.bsTheme = theme;
             try { localStorage.setItem('theme', theme); } catch (error) {}
             updateLabel();
         });
@@ -43,59 +26,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    const sidebar = document.querySelector('[data-sidebar]');
-    if (sidebar) {
-        const menuButton = document.querySelector('[data-sidebar-open]');
-        const backdrop = document.querySelector('.sidebar-backdrop');
-
-        function closeSidebar() {
-            sidebar.classList.remove('open');
-            backdrop.hidden = true;
-            menuButton.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-        }
-
-        menuButton.addEventListener('click', function () {
-            sidebar.classList.add('open');
-            backdrop.hidden = false;
-            menuButton.setAttribute('aria-expanded', 'true');
-            document.body.style.overflow = 'hidden';
-            sidebar.querySelector('.menu-close').focus();
-        });
-        document.querySelectorAll('[data-sidebar-close]').forEach(function (button) {
-            button.addEventListener('click', function () {
-                closeSidebar();
-                menuButton.focus();
-            });
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && sidebar.classList.contains('open')) {
-                closeSidebar();
-                menuButton.focus();
-            }
-        });
-        window.matchMedia('(max-width: 760px)').addEventListener('change', closeSidebar);
-    }
-
     const filter = document.querySelector('[data-filter]');
-    if (filter && window.matchMedia('(max-width: 760px)').matches) { filter.open = false; }
+    if (filter && window.matchMedia('(max-width: 767.98px)').matches) { filter.open = false; }
 
     const savedScroll = JSON.parse(sessionStorage.getItem('scroll') || 'null');
     sessionStorage.removeItem('scroll');
     if (savedScroll && savedScroll.url === location.href) { window.scrollTo(0, savedScroll.top); }
     document.querySelectorAll('[data-keep-scroll] a').forEach(function (link) {
         link.addEventListener('click', function () {
-            if (link.hash && window.matchMedia('(max-width: 1000px)').matches) { return; }
+            if (link.hash && window.matchMedia('(max-width: 991.98px)').matches) { return; }
             link.hash = '';
             sessionStorage.setItem('scroll', JSON.stringify({ url: link.href, top: window.scrollY }));
         });
-    });
-
-    document.querySelectorAll('[data-modal-open]').forEach(function (button) {
-        button.addEventListener('click', function () { document.getElementById(button.dataset.modalOpen).showModal(); });
-    });
-    document.querySelectorAll('[data-modal-close]').forEach(function (button) {
-        button.addEventListener('click', function () { button.closest('dialog').close(); });
     });
 
     document.querySelectorAll('[data-chart]').forEach(function (chart) {

@@ -18,15 +18,15 @@
             <a href="{{ route('dashboard') }}">Lihat hitungannya</a>
         </p>
 
-        <section class="card">
+        <section class="card card-body">
             <h2>Mau beli apa?</h2>
             <form class="form-stack" action="{{ route('affordability') }}" method="POST">
                 @csrf
-                <div class="form-grid">
-                    <x-text-input name="item" label="Nama barang" maxlength="100" placeholder="Contoh: Sepatu olahraga" />
-                    <x-amount-input name="price" label="Harga (Rp)" />
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                    <div class="col"><x-text-input name="item" label="Nama barang" maxlength="100" placeholder="Contoh: Sepatu olahraga" /></div>
+                    <div class="col"><x-amount-input name="price" label="Harga (Rp)" /></div>
                 </div>
-                <button class="button primary-button" type="submit">Cek sekarang</button>
+                <button class="btn btn-primary" type="submit">Cek sekarang</button>
             </form>
 
             @if ($result)
@@ -70,7 +70,7 @@
                             <dd class="impact-note">Sekarang <x-rupiah :amount="$summary->dailyLimit()" /></dd>
                         </div>
                     </dl>
-                    <p class="form-note">Ini hanya simulasi, belum dicatat sebagai transaksi.</p>
+                    <p class="form-text">Ini hanya simulasi, belum dicatat sebagai transaksi.</p>
                 </div>
             @else
                 <div class="result-guide">

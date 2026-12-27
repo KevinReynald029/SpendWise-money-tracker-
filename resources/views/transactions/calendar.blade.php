@@ -20,21 +20,21 @@
             <h1>Transaksi</h1>
             <p>Klik tanggal untuk melihat atau mencatat transaksi di tanggal itu.</p>
         </div>
-        <a class="button primary-button desktop-action" href="{{ $createUrl }}"><x-icon name="plus" /> Catat transaksi</a>
+        <a class="btn btn-primary desktop-action" href="{{ $createUrl }}"><x-icon name="plus" /> Catat transaksi</a>
     </header>
 
     @include('transactions.view-tabs')
 
     <div class="calendar-layout">
-        <section class="card" aria-labelledby="calendar-title">
+        <section class="card card-body" aria-labelledby="calendar-title">
             <header class="calendar-heading">
                 <div class="calendar-month">
-                    <a class="button" href="{{ route('transactions.calendar', ['month' => $month->subMonth()->format('Y-m')]) }}" aria-label="Bulan sebelumnya"><x-icon name="previous" /></a>
+                    <a class="btn btn-outline-secondary" href="{{ route('transactions.calendar', ['month' => $month->subMonth()->format('Y-m')]) }}" aria-label="Bulan sebelumnya"><x-icon name="previous" /></a>
                     <h2 id="calendar-title">{{ $month->translatedFormat('F Y') }}</h2>
                     @if ($month->isCurrentMonth())
                         <span class="calendar-spacer"></span>
                     @else
-                        <a class="button" href="{{ route('transactions.calendar', ['month' => $month->addMonth()->format('Y-m')]) }}" aria-label="Bulan berikutnya"><x-icon name="next" /></a>
+                        <a class="btn btn-outline-secondary" href="{{ route('transactions.calendar', ['month' => $month->addMonth()->format('Y-m')]) }}" aria-label="Bulan berikutnya"><x-icon name="next" /></a>
                     @endif
                 </div>
                 <dl class="calendar-total">
@@ -73,7 +73,7 @@
             </div>
         </section>
 
-        <section class="card calendar-detail" id="hari" aria-labelledby="day-title">
+        <section class="card card-body calendar-detail" id="hari" aria-labelledby="day-title">
             @if ($date)
                 <header class="card-heading">
                     <div>

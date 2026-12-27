@@ -8,7 +8,7 @@
             <h1>Halo, {{ auth()->user()->name }}</h1>
             <p>Ini kondisi keuanganmu di {{ now()->translatedFormat('F Y') }}.</p>
         </div>
-        <a class="button primary-button desktop-action" href="{{ route('transactions.create') }}"><x-icon name="plus" /> Catat transaksi</a>
+        <a class="btn btn-primary desktop-action" href="{{ route('transactions.create') }}"><x-icon name="plus" /> Catat transaksi</a>
     </header>
 
     @if (! $summary || $transactions->isEmpty())
@@ -19,9 +19,9 @@
         @include('partials.daily-limit')
         @include('partials.warnings')
 
-        <div class="card-grid card-grid--three">
+        <div class="row row-cols-1 row-cols-lg-3 g-4">
             <x-stat-card label="Sisa budget bulan ini" icon="wallet">
-                <p class="figure"><x-rupiah :amount="$summary->remaining()" /></p>
+                <p class="big-number"><x-rupiah :amount="$summary->remaining()" /></p>
                 <x-budget-status :used="$summary->spent()" :limit="$summary->budget" bar />
                 <p class="figure-note">Bulan sudah berjalan {{ $summary->monthProgress() }}%. Budgetmu <x-rupiah :amount="$summary->budget" />.</p>
             </x-stat-card>
@@ -29,11 +29,11 @@
             @include('partials.balance')
         </div>
     @else
-        @include('partials.balance')
+        <div class="row">@include('partials.balance')</div>
     @endif
 
     @if ($summary)
-        <section class="card">
+        <section class="card card-body">
             <header class="card-heading">
                 <div><h2>Budget per kategori</h2><p>Yang paling perlu diperhatikan ada di atas.</p></div>
                 <a href="{{ route('budgets.index') }}">Atur budget</a>
@@ -59,16 +59,16 @@
         </section>
     @endif
 
-    <div class="card-grid">
-        <section class="card">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col"><section class="card card-body h-100">
             <header class="card-heading"><h2>Pengeluaran 6 bulan terakhir</h2><a href="{{ route('analytics') }}">Lihat analisis</a></header>
             @if ($months->sum('expense') === 0)
                 <p class="empty-note">Belum ada pengeluaran.</p>
             @else
                 <x-bar-chart :points="$months" :series="['expense' => 'Pengeluaran']" heading="Bulan" />
             @endif
-        </section>
-        <section class="card">
+        </section></div>
+        <div class="col"><section class="card card-body h-100">
             <header class="card-heading"><h2>Transaksi terbaru</h2><a href="{{ route('transactions.index') }}">Lihat semua</a></header>
             @if ($transactions->isEmpty())
                 <p class="empty-note">Belum ada transaksi.</p>
@@ -83,6 +83,6 @@
                     @endforeach
                 </ul>
             @endif
-        </section>
+        </section></div>
     </div>
 @endsection

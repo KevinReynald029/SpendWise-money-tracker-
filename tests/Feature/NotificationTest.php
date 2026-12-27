@@ -38,7 +38,7 @@ class NotificationTest extends TestCase
 
         $this->followingRedirects()->post('/budgets', ['amount' => '2000000', 'scope' => 'month'])
             ->assertSeeInOrder(['toast--success', 'Budget bulanan sudah disimpan.']);
-        $this->get('/budgets')->assertOk()->assertDontSee('data-toast');
+        $this->get('/budgets')->assertOk()->assertDontSee('data-bs-delay');
     }
 
     public function test_budget_page_guides_the_user_to_add_a_category_budget(): void
