@@ -8,8 +8,6 @@ SpendWise adalah website pengelolaan keuangan pribadi untuk mahasiswa dengan bud
 
 **Buka website:** https://spend-wise-money-tracker.vercel.app
 
-Project mata kuliah Web Programming.
-
 ## Latar belakang
 
 Banyak orang tahu berapa sisa uangnya, tetapi tidak tahu berapa yang masih boleh dibelanjakan supaya cukup sampai akhir bulan. SpendWise membantu dengan cara:
