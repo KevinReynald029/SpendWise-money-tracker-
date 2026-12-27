@@ -80,6 +80,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const filter = document.querySelector('[data-filter]');
     if (filter && window.matchMedia('(max-width: 760px)').matches) { filter.open = false; }
 
+    const savedScroll = JSON.parse(sessionStorage.getItem('scroll') || 'null');
+    sessionStorage.removeItem('scroll');
+    if (savedScroll && savedScroll.url === location.href) { window.scrollTo(0, savedScroll.top); }
+    document.querySelectorAll('[data-keep-scroll] a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (link.hash && window.matchMedia('(max-width: 1000px)').matches) { return; }
+            link.hash = '';
+            sessionStorage.setItem('scroll', JSON.stringify({ url: link.href, top: window.scrollY }));
+        });
+    });
+
     document.querySelectorAll('[data-modal-open]').forEach(function (button) {
         button.addEventListener('click', function () { document.getElementById(button.dataset.modalOpen).showModal(); });
     });

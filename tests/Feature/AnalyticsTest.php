@@ -105,7 +105,7 @@ class AnalyticsTest extends TestCase
 
         $this->get('/analytics?month=2026-11&period=week')->assertOk()
             ->assertSee('Analisis November 2026')->assertSee('15–21 November 2026: Rp400.999')->assertSee('Bulan berikutnya');
-        $this->get('/analytics?period=month')->assertSee('November 2026: Rp400.999');
+        $this->get('/analytics?period=month')->assertSee('November 2026: Rp400.999')->assertSee('data-keep-scroll', false)->assertDontSee('#pengeluaran');
         $this->get('/analytics?month=2025-01')->assertOk()->assertSee('Belum ada transaksi di periode ini.');
     }
 

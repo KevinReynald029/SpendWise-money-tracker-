@@ -48,12 +48,12 @@
         </x-stat-card>
     </div>
 
-    <section class="card" id="pengeluaran">
+    <section class="card">
         <header class="card-heading">
             <div><h2>Pengeluaran</h2><p>{{ $period === 'month' ? '6 bulan terakhir' : $month->translatedFormat('F Y') }}</p></div>
-            <nav class="tabs" aria-label="Kelompokkan grafik">
+            <nav class="tabs" aria-label="Kelompokkan grafik" data-keep-scroll>
                 @foreach ($periods as $value => $label)
-                    <a href="{{ route('analytics', ['month' => $month->format('Y-m'), 'period' => $value]) }}#pengeluaran" @if ($period === $value) aria-current="true" @endif>{{ $label }}</a>
+                    <a href="{{ route('analytics', ['month' => $month->format('Y-m'), 'period' => $value]) }}" @if ($period === $value) aria-current="true" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
         </header>

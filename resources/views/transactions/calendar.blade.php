@@ -7,6 +7,7 @@
     $createUrl = route('transactions.create', $date ? ['date' => $date->toDateString()] : []);
     $income = $days->sum(fn ($day) => $day['income'] ?? 0);
     $expense = $days->sum(fn ($day) => $day['expense'] ?? 0);
+    $amount = fn ($total) => $total < 100000000 ? number_format($total, 0, ',', '.') : App\Support\Rupiah::short($total);
     $before = $month->dayOfWeekIso - 1;
     $after = (7 - ($before + $month->daysInMonth) % 7) % 7;
 @endphp
@@ -42,7 +43,7 @@
                 </dl>
             </header>
 
-            <div class="calendar">
+            <div class="calendar" data-keep-scroll>
                 @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $name)
                     <span class="calendar-name" aria-hidden="true">{{ $name }}</span>
                 @endforeach
@@ -62,8 +63,8 @@
                     @else
                         <a @class(['calendar-day', 'calendar-day--today' => $current->isToday()]) href="{{ route('transactions.calendar', ['date' => $current->toDateString()]) }}#hari" aria-label="{{ $label }}" @if ($date?->isSameDay($current)) aria-current="date" @endif>
                             <b>{{ $number }}</b>
-                            @if ($in) <span class="calendar-amount income-text">+{{ App\Support\Rupiah::short($in) }}</span> @endif
-                            @if ($out) <span class="calendar-amount">−{{ App\Support\Rupiah::short($out) }}</span> @endif
+                            @if ($in) <span class="calendar-amount income-text">+{{ $amount($in) }}</span> @endif
+                            @if ($out) <span class="calendar-amount">−{{ $amount($out) }}</span> @endif
                             <span class="calendar-dots">@if ($in)<i class="series-2"></i>@endif @if ($out)<i class="series-1"></i>@endif</span>
                         </a>
                     @endif

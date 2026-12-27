@@ -216,7 +216,7 @@ class TransactionTest extends TestCase
         $response = $this->get('/transactions/calendar?date=2026-12-10')->assertOk()
             ->assertSee('Desember 2026')
             ->assertSee('Kamis, 10 Desember 2026, pemasukan Rp4.000.000, pengeluaran Rp43.500')
-            ->assertSee('+4 jt')->assertSee('−43,5 rb')
+            ->assertSee('+4.000.000')->assertSee('−43.500')
             ->assertSee('3 transaksi')->assertSee('Kopi susu')->assertSee('Kiriman ibu')
             ->assertDontSee('Bulan lalu')->assertDontSee('Milik orang lain')
             ->assertDontSee('Catat di tanggal ini');
@@ -224,7 +224,15 @@ class TransactionTest extends TestCase
         $this->assertSame([10 => ['income' => 4000000, 'expense' => 43500]], $response->viewData('days')->map(fn ($day) => ['income' => $day['income'], 'expense' => $day['expense']])->all());
 
         $response->assertSee('date=2026-12-15', false)->assertDontSee('date=2026-12-16', false)->assertDontSee('Bulan berikutnya');
-        $this->get('/transactions/calendar?month=2026-11')->assertSee('November 2026')->assertSee('−70 rb')->assertSee('Pilih tanggal')->assertSee('Bulan berikutnya');
+        $this->get('/transactions/calendar?month=2026-11')->assertSee('November 2026')->assertSee('−70.000')->assertSee('Pilih tanggal')->assertSee('Bulan berikutnya');
+    }
+
+    public function test_calendar_shortens_very_large_amounts(): void
+    {
+        $this->record(['amount' => 99999999, 'transaction_date' => '2026-12-14']);
+        $this->record(['amount' => 250000000, 'transaction_date' => '2026-12-15']);
+
+        $this->get('/transactions/calendar')->assertSee('−99.999.999')->assertSee('−250 jt');
     }
 
     public function test_calendar_opens_today_when_the_address_is_wrong(): void
