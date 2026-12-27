@@ -117,16 +117,9 @@ Yang dibutuhkan: PHP 8.2 atau lebih baru dengan ekstensi `pdo_pgsql`, Composer, 
 
 5. Buka http://localhost:8000.
 
-File `.env` berisi data rahasia dan tidak boleh di-push ke GitHub.
 
 ## Pengujian
 
 ```bash
 php artisan test
 ```
-
-Test memakai database sementara di memori, jadi tidak menyentuh data asli.
-
-## Dokumentasi lain
-
-Susunan kode untuk pengembang ada di [README_SPENDWISE.md](README_SPENDWISE.md).
